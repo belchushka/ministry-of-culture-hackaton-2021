@@ -23,7 +23,7 @@ class SpectacleRequest extends FormRequest
         return [
             "title"=>["required","max:255"],
             "description"=>["required","min:80"],
-            'image_file.*' => ["required","mimes:jpg","jpeg,png"],
+            'image' => ["required","mimes:jpg","jpeg,png"],
             "author"=>["required","max:255"],
             "categories[]"=>["required","max:255"]
         ];

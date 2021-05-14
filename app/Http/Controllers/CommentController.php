@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
+use App\Models\Event;
 use App\Models\Spectacle;
 use App\Models\User;
-use Illuminate\Console\Scheduling\Event;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 

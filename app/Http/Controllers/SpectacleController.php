@@ -17,6 +17,7 @@ class SpectacleController extends Controller
 
     public function create(EventRequest $request)
     {
+        if($request->user()->type==2){
         $spectacle = Spectacle::create([
             "title"=>$request->get("title"),
             "description"=>$request->get("description"),
@@ -34,11 +35,17 @@ class SpectacleController extends Controller
             $fileName = time().'.'.$request->file->extension();
             $file->move(public_path('uploads'), $fileName);
             $spectacle->images()->save(new Image([
-                "image"=>$fileName
+                "image"=>asset('uploads/' . $fileName)
             ]));
         }
 
         return response()->json(["status"=>"ok"],200);
+        }else{
+            return response()->json(["error" => "no.permissions"], 400);
+        }
+
+
+
 
     }
 
@@ -50,9 +57,17 @@ class SpectacleController extends Controller
 
     public function get_available()
     {
-        $today =Carbon::today();
+        $today = Carbon::today();
         $sh = Schedule::whereDate('date', '>=', $today)->get()->pluck("spectacle");
         return response()->json(["status"=>"ok","spectacles"=>$sh],200);
 
+    }
+
+    public function get(Request $request)
+    {
+        return response()->json([
+            "status"=>"ok",
+            "event"=>Spectacle::find($request->get("id"))
+        ],200);
     }
 }

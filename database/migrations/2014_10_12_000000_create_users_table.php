@@ -24,6 +24,7 @@ class CreateUsersTable extends Migration
             $table->integer("type")->default(0);
             $table->string('avatar')->nullable();
             $table->text("info")->nullable();
+            $table->boolean("has_passed_survey")->default(false);
             $table->rememberToken();
         });
     }

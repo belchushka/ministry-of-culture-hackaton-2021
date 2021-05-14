@@ -11,7 +11,7 @@ class Spectacle extends Model
 
     public $timestamps = false;
 
-    protected $with = ["images"];
+    protected $with = ["images","comments","schedules","categories"];
 
     public function comments()
     {
